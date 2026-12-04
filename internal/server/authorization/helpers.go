@@ -116,3 +116,9 @@ func generateToken() string {
 
 	return token
 }
+
+// Streams whose key ends with an underscore are treated as hidden (not public)
+// when no stream profile overrides it.
+func IsHiddenStreamKey(streamKey string) bool {
+	return strings.HasSuffix(streamKey, "_")
+}

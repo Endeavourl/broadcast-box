@@ -99,7 +99,7 @@ func WHIPHandler(responseWriter http.ResponseWriter, request *http.Request) {
 	if userProfile == (authorization.PublicProfile{}) {
 		userProfile = authorization.PublicProfile{
 			StreamKey: token,
-			IsPublic:  true,
+			IsPublic:  !authorization.IsHiddenStreamKey(token),
 			MOTD:      "Welcome to " + token + "'s stream!",
 		}
 	}
@@ -114,7 +114,7 @@ func WHIPHandler(responseWriter http.ResponseWriter, request *http.Request) {
 
 		userProfile = authorization.PublicProfile{
 			StreamKey: streamKey,
-			IsPublic:  true,
+			IsPublic:  !authorization.IsHiddenStreamKey(streamKey),
 			MOTD:      "Welcome to " + streamKey + "'s stream!",
 		}
 	}
