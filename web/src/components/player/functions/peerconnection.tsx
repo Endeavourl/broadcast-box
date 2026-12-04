@@ -152,7 +152,7 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		offer["sdp"] = offer["sdp"]!.replace("useinbandfec=1", "useinbandfec=1;stereo=1")
 		await peerConnection.setLocalDescription(offer)
 
-		const whepResponse = await fetch(`/api/whep`, {
+		const whepResponse = await fetch(`${window.location.origin}/api/whep`, {
 			method: 'POST',
 			headers: {
 				Authorization: toBearerAuthorization(streamKey),
@@ -171,7 +171,10 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 			throw new DOMException("Missing link header");
 		}
 
-		layerEndpointRef.current = `${parsedLinkHeader['urn:ietf:params:whep:ext:core:layer'].url}`
+		layerEndpointRef.current = new URL(
+			parsedLinkHeader['urn:ietf:params:whep:ext:core:layer'].url,
+			window.location.origin
+		).href
 		onLayerEndpointChange?.(layerEndpointRef.current)
 		evtSource = new EventSource(`${parsedLinkHeader['urn:ietf:params:whep:ext:core:server-sent-events'].url}`)
 

@@ -21,7 +21,7 @@ const Admin = () => {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 
   const login = (token: string) => {
-    fetch(`/api/admin/login`, {
+    fetch(`${window.location.origin}/api/admin/login`, {
       method: "POST",
       headers: {
         Authorization: getAdminAuthorizationHeader(token),
@@ -53,7 +53,7 @@ const Admin = () => {
       return;
     }
 
-    fetch(`/api/admin/login`, {
+    fetch(`${window.location.origin}/api/admin/login`, {
       method: "POST",
       headers: {
         Authorization: getAdminAuthorizationHeader(token),

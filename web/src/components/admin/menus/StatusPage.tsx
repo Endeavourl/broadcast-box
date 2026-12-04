@@ -12,7 +12,7 @@ const StatusPage = () => {
   const statusRefreshIntervalMs = 5000
 
   const refreshStatus = useCallback(() => {
-    fetch(`/api/admin/status`, {
+    fetch(`${window.location.origin}/api/admin/status`, {
       method: "GET",
       headers: {
         Authorization: getAdminAuthorizationHeader(),

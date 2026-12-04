@@ -27,7 +27,7 @@ export default function ProfileSettings(props: ProfileSettingsProps) {
   const [motd, setMotd] = useState<string>("")
 
   const getSettings = useCallback(() => {
-    return fetch(`/api/whip/profile`, {
+    return fetch(`${window.location.origin}/api/whip/profile`, {
       method: "GET",
       headers: {
         Authorization: toBearerAuthorization(streamKey),
@@ -53,7 +53,7 @@ export default function ProfileSettings(props: ProfileSettingsProps) {
   }, [stateHasChanged, streamKey])
 
   const updateSettings = useCallback(() => {
-    fetch(`/api/whip/profile`, {
+    fetch(`${window.location.origin}/api/whip/profile`, {
       method: "POST",
       headers: {
         Authorization: toBearerAuthorization(streamKey),

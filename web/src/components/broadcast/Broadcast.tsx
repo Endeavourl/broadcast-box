@@ -185,7 +185,7 @@ function BrowserBroadcaster() {
 					peerConnection.setLocalDescription(offer)
 						.catch((err) => console.error("SetLocalDescription", err));
 
-					fetch(`/api/whip`, {
+					fetch(`${window.location.origin}/api/whip`, {
 						method: 'POST',
 						body: offer.sdp,
 						headers: {
