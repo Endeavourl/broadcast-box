@@ -293,6 +293,17 @@ The frontend can be configured by passing these URL Parameters.
 | `STREAM_PROFILE_POLICY` | Policy configuration for local reserved profiles. Default is `ANYONE_WITH_RESERVED`. See [Stream Profile Policy](#stream-profile-policy). |
 | `WEBHOOK_URL`           | URL for a webhook backend used to authorize/log publish (`WHIP`) and subscribe (`WHEP`) requests. See [Webhooks](#webhooks).            |
 
+### Discord
+
+| Variable          | Description                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| `DISCORD_TOKEN`   | Discord bot token. Enables Discord notifications when set together with the two variables below.          |
+| `DISCORD_CHANNEL` | ID of the channel where "stream has started" messages are posted.                                          |
+| `STREAM_HOST_URL` | Public URL of the Broadcast Box frontend, used to build stream links in messages (e.g. `https://host/`). |
+
+When enabled, the bot posts a message when a public stream starts (not when it restarts within a minute of ending)
+and shows the active public streams with their viewer counts as its presence. Streams that are not public are never announced.
+
 ### Frontend Configuration
 
 | Variable               | Description                                                                               |

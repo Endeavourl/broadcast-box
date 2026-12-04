@@ -8,6 +8,7 @@ import (
 
 	"github.com/glimesh/broadcast-box/internal/chat"
 	"github.com/glimesh/broadcast-box/internal/console"
+	"github.com/glimesh/broadcast-box/internal/discord"
 	"github.com/glimesh/broadcast-box/internal/environment"
 	"github.com/glimesh/broadcast-box/internal/networktest"
 	"github.com/glimesh/broadcast-box/internal/server"
@@ -34,6 +35,9 @@ func main() {
 
 	chatManager := chat.NewManager()
 	webrtc.Setup(chatManager)
+
+	discord.Create()
+	defer discord.Close()
 
 	if shouldNetworkTest := os.Getenv(environment.NetworkTestOnStart); strings.EqualFold(shouldNetworkTest, "true") {
 		networktest.RunNetworkTest()
