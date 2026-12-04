@@ -20,6 +20,11 @@ const (
 	StreamProfilePolicy = "STREAM_PROFILE_POLICY"
 	WebhookURL          = "WEBHOOK_URL"
 
+	// DISCORD
+	DiscordToken   = "DISCORD_TOKEN"
+	DiscordChannel = "DISCORD_CHANNEL"
+	StreamHostURL  = "STREAM_HOST_URL"
+
 	// FRONTEND
 	FrontendDisabled   = "DISABLE_FRONTEND"
 	frontendPath       = "FRONTEND_PATH"
