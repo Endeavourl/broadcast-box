@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/glimesh/broadcast-box/internal/server/authorization"
+	"github.com/glimesh/broadcast-box/internal/webrtc/sessions/events"
 	"github.com/glimesh/broadcast-box/internal/webrtc/sessions/session"
 	"github.com/glimesh/broadcast-box/internal/webrtc/sessions/whep"
 )
@@ -159,6 +160,9 @@ func (m *SessionManager) UpdateProfile(profile *authorization.PersonalProfile) {
 		whipSession.MOTD = profile.MOTD
 		whipSession.IsPublic = profile.IsPublic
 		whipSession.StatusLock.Unlock()
+
+		// Visibility may have changed, let listeners refresh
+		events.EmitViewersChanged(profile.StreamKey, whipSession.GetStreamStatus().ViewerCount)
 	}
 }
 

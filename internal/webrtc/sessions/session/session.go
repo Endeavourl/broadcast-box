@@ -6,6 +6,7 @@ import (
 
 	"github.com/glimesh/broadcast-box/internal/server/authorization"
 	"github.com/glimesh/broadcast-box/internal/webrtc/codecs"
+	"github.com/glimesh/broadcast-box/internal/webrtc/sessions/events"
 	"github.com/glimesh/broadcast-box/internal/webrtc/sessions/whep"
 	"github.com/glimesh/broadcast-box/internal/webrtc/sessions/whip"
 	"github.com/google/uuid"
@@ -48,6 +49,8 @@ func (s *Session) AddWHEP(whepSessionID string, peerConnection *webrtc.PeerConne
 	s.registerDataChannelHandlers(peerConnection, whepSessionID)
 	go s.handleWHEPVideoRTCPSender(whepSession, videoRTCPSender)
 
+	events.EmitViewersChanged(s.StreamKey, s.viewerCount())
+
 	return nil
 }
 
@@ -66,6 +69,7 @@ func (s *Session) AddHost(peerConnection *webrtc.PeerConnection) (err error) {
 		}
 
 		if s.Host.CompareAndSwap(host, nil) {
+			events.EmitStreamEnded(s.StreamKey)
 			break
 		}
 	}
@@ -89,6 +93,8 @@ func (s *Session) AddHost(peerConnection *webrtc.PeerConnection) (err error) {
 	s.updateHostWHEPSessionsSnapshot()
 	s.HasHost.Store(true)
 
+	events.EmitStreamStarted(s.StreamKey)
+
 	return nil
 }
 
@@ -106,6 +112,8 @@ func (s *Session) RemoveHost() {
 	host.WHEPSessionsSnapshot.Store(make(map[string]*whep.WHEPSession))
 	host.RemovePeerConnection()
 	host.RemoveTracks()
+
+	events.EmitStreamEnded(s.StreamKey)
 }
 
 func (s *Session) handleWHEPClose(whepSessionID string) {
@@ -123,6 +131,7 @@ func (s *Session) handleWHEPClose(whepSessionID string) {
 	}
 
 	s.updateHostWHEPSessionsSnapshot()
+	events.EmitViewersChanged(s.StreamKey, s.viewerCount())
 
 	if s.isEmpty() {
 		s.close()
@@ -152,6 +161,9 @@ func (s *Session) close() {
 			whepSession.Close()
 		}
 		s.updateHostWHEPSessionsSnapshot()
+		if len(whepSessions) > 0 {
+			events.EmitViewersChanged(s.StreamKey, 0)
+		}
 
 		s.RemoveHost()
 
@@ -205,6 +217,13 @@ func (s *Session) isStreaming() bool {
 
 	host.TracksLock.RUnlock()
 	return false
+}
+
+func (s *Session) viewerCount() int {
+	s.WHEPSessionsLock.RLock()
+	defer s.WHEPSessionsLock.RUnlock()
+
+	return len(s.WHEPSessions)
 }
 
 func (s *Session) hasWHEPSessions() bool {
