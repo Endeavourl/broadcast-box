@@ -69,7 +69,7 @@ const fetchStatus = (
 	onSuccess?: (statusResults: StatusResult[]) => void,
 	onError?: (error: FetchError) => void
 ) =>
-	fetch(`/api/status`, {
+	fetch(`${window.location.origin}/api/status`, {
 		method: 'GET',
 		headers: {
 			'Content-Type': 'application/json'

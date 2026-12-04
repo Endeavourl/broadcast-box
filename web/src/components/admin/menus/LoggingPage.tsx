@@ -11,7 +11,7 @@ const LoggingPage = () => {
   const [response, setResponse] = useState<string>()
 
   const getLogs = () => {
-    fetch(`/api/admin/logging`, {
+    fetch(`${window.location.origin}/api/admin/logging`, {
       method: "GET",
       headers: {
         Authorization: getAdminAuthorizationHeader(),

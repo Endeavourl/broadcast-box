@@ -28,7 +28,7 @@ const ProfilesPage = () => {
   const copyTokenToClipboard = (token: string) => navigator.clipboard.writeText(token)
 
   const refreshProfiles = () => {
-    fetch(`/api/admin/profiles`, {
+    fetch(`${window.location.origin}/api/admin/profiles`, {
       method: "GET",
       headers: {
         Authorization: getAdminAuthorizationHeader(),
@@ -47,7 +47,7 @@ const ProfilesPage = () => {
       });
   };
   const resetProfileToken = (streamKey: string) => {
-    fetch(`/api/admin/profiles/reset-token`, {
+    fetch(`${window.location.origin}/api/admin/profiles/reset-token`, {
       method: "POST",
       headers: {
         Authorization: getAdminAuthorizationHeader(),
@@ -63,7 +63,7 @@ const ProfilesPage = () => {
     });
   };
   const addProfile = (streamKey: string) => {
-    fetch(`/api/admin/profiles/add-profile`, {
+    fetch(`${window.location.origin}/api/admin/profiles/add-profile`, {
       method: "POST",
       headers: {
         Authorization: getAdminAuthorizationHeader(),
@@ -86,7 +86,7 @@ const ProfilesPage = () => {
     });
   };
   const removeProfile = (streamKey: string) => {
-    fetch(`/api/admin/profiles/remove-profile`, {
+    fetch(`${window.location.origin}/api/admin/profiles/remove-profile`, {
       method: "POST",
       headers: {
         Authorization: getAdminAuthorizationHeader(),
