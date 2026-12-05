@@ -4,7 +4,7 @@ import Input from "../shared/Input";
 import Toggle from "../shared/Toggle";
 import Button from "../shared/Button";
 import { LocaleContext } from "../../providers/LocaleProvider";
-import toBase64Utf8 from "../../utilities/base64";
+import { toBearerAuthorization } from "../../utilities/base64";
 
 interface Profile {
   streamKey: string
@@ -30,7 +30,7 @@ export default function ProfileSettings(props: ProfileSettingsProps) {
     return fetch(`/api/whip/profile`, {
       method: "GET",
       headers: {
-        Authorization: `Bearer ${toBase64Utf8(streamKey)}`,
+        Authorization: toBearerAuthorization(streamKey),
       },
     }).then((result) => {
       if (result.status > 400 && result.status < 500 || result.status === 204) {
@@ -56,7 +56,7 @@ export default function ProfileSettings(props: ProfileSettingsProps) {
     fetch(`/api/whip/profile`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${toBase64Utf8(streamKey)}`,
+        Authorization: toBearerAuthorization(streamKey),
       },
       body: JSON.stringify({
         motd: motd,
