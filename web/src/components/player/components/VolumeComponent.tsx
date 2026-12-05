@@ -1,5 +1,5 @@
 import { SpeakerWaveIcon, SpeakerXMarkIcon } from "@heroicons/react/16/solid";
-import { useState, type WheelEvent } from "react";
+import { useState, type CSSProperties, type WheelEvent } from "react";
 
 interface VolumeComponentProps {
 	isMuted: boolean;
@@ -78,7 +78,8 @@ const VolumeSlider = (props: VolumeSliderProps) => {
 			max={100}
 			value={volume}
 			onChange={(event) => onVolumeChange(parseInt(event.target.value))}
-			className={`h-2 w-18 rounded-lg appearance-none cursor-pointer dark:bg-gray-700`}
+			className="volume-slider w-18 mx-1"
+			style={{ '--volume-fill': volume / 100 } as CSSProperties}
 		/>
 
 	</div>
