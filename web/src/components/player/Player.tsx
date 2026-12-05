@@ -296,7 +296,7 @@ const Player = (props: PlayerProps) => {
 	}, [addReactionAnimation, dataChannels, onReactionSenderChange, streamKey]);
 
 	return (
-		<div className={`w-full flex items-end ${fillContainer ? "h-full" : ""}`}>
+		<div className={`w-full flex items-start ${fillContainer ? "h-full" : ""}`}>
 			<div
 				key={`${streamVideoPlayerId}`}
 				id={streamVideoPlayerId}

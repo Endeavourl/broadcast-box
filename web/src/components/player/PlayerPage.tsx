@@ -29,9 +29,17 @@ const PlayerPage = () => {
   const [isDisplayNameModalOpen, setIsDisplayNameModalOpen] = useState<boolean>(false);
   const [chatDisplayName, setChatDisplayName] = useState<string>(() => localStorage.getItem("chatDisplayName") ?? "");
 
+  const [viewportHeight, setViewportHeight] = useState<number>(() => window.innerHeight);
+
   useEffect(() => {
     localStorage.setItem("chat-open", String(isChatOpen));
   }, [isChatOpen]);
+
+  useEffect(() => {
+    const onResize = () => setViewportHeight(window.innerHeight);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const addStream = (streamKey: string) => {
     if (streamKeys.some((key: string) => key.toLowerCase() === streamKey.toLowerCase())) {
@@ -120,7 +128,9 @@ const PlayerPage = () => {
   const chatSidebarWidth = cinemaMode ? 320 : 336;
   const chatBelowHeight = isChatOpen && !isSingleStreamChatSidebar ? (isSingleStream ? 336 : 388) : 0;
   const playerWidth = Math.max(0, playerGridItemPixelWidth - (isSingleStreamChatSidebar ? chatSidebarWidth : 0));
-  const playerGridCardHeight = Math.ceil(playerWidth * 9 / 16 + 24 + chatBelowHeight);
+  // In cinema mode the player is capped at the viewport height, so don't size the card taller than that.
+  const playerVideoHeight = cinemaMode ? Math.min(playerWidth * 9 / 16, viewportHeight) : playerWidth * 9 / 16;
+  const playerGridCardHeight = Math.ceil(playerVideoHeight + 24 + chatBelowHeight);
   const playerGridCardRows = Math.max(1, Math.ceil((playerGridCardHeight + playerGridGap) / (playerGridRowHeight + playerGridGap)));
   const chatPanelVariant = isSingleStreamChatSidebar ? "sidebar" : (isSingleStream ? "compact-below" : "below");
 
