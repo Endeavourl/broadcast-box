@@ -44,7 +44,7 @@ func whepHandler(responseWriter http.ResponseWriter, request *http.Request) {
 			return
 		}
 
-		slog.Info("API.WHEP.Patch: Patching session", "sessionID", sessionID)
+		slog.Debug("API.WHEP.Patch: Patching session", "sessionID", sessionID)
 		if err := patchHandler(responseWriter, request, sessionID, string(offer)); err != nil {
 			slog.Error("API.WHEP.Patch Error", "err", err)
 			helpers.LogHTTPError(responseWriter, err.Error(), http.StatusBadRequest)
@@ -84,7 +84,7 @@ func whepHandler(responseWriter http.ResponseWriter, request *http.Request) {
 	if _, err = fmt.Fprint(responseWriter, whipAnswer); err != nil {
 		slog.Error("API.WHEP Error", "err", err)
 	} else {
-		slog.Info("API.WHEP Completed")
+		slog.Debug("API.WHEP Completed")
 	}
 }
 

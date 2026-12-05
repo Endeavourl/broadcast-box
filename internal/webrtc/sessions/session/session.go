@@ -117,7 +117,7 @@ func (s *Session) RemoveHost() {
 }
 
 func (s *Session) handleWHEPClose(whepSessionID string) {
-	slog.Info("Session.HandleWHEPClose", "streamKey", s.StreamKey, "whepSessionID", whepSessionID)
+	slog.Debug("Session.HandleWHEPClose", "streamKey", s.StreamKey, "whepSessionID", whepSessionID)
 
 	s.WHEPSessionsLock.Lock()
 	_, ok := s.WHEPSessions[whepSessionID]
@@ -174,7 +174,7 @@ func (s *Session) close() {
 }
 
 func (s *Session) Close() {
-	slog.Info("Session.Close", "streamKey", s.StreamKey)
+	slog.Debug("Session.Close", "streamKey", s.StreamKey)
 	s.close()
 }
 

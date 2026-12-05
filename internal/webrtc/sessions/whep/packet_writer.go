@@ -28,7 +28,7 @@ func (w *WHEPSession) SendAudioPacket(packet codecs.TrackPacket) {
 
 	if _, err := audioTrack.WriteRTP(packet.Packet, packet.Codec); err != nil {
 		if errors.Is(err, io.ErrClosedPipe) {
-			slog.Info("WHEPSession.SendAudioPacket.ConnectionDropped")
+			slog.Debug("WHEPSession.SendAudioPacket.ConnectionDropped")
 			w.Close()
 		} else {
 			slog.Error("WHEPSession.SendAudioPacket.Error", "err", err)
@@ -82,7 +82,7 @@ func (w *WHEPSession) SendVideoPacket(packet codecs.TrackPacket) {
 		w.VideoPacketsDropped.Add(1)
 
 		if errors.Is(err, io.ErrClosedPipe) {
-			slog.Info("WHEPSession.SendVideoPacket.ConnectionDropped")
+			slog.Debug("WHEPSession.SendVideoPacket.ConnectionDropped")
 			w.Close()
 		} else {
 			slog.Error("WHEPSession.SendVideoPacket.Error", "err", err)

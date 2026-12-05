@@ -76,7 +76,7 @@ func (t *TrackMultiCodec) Bind(ctx webrtc.TrackLocalContext) (webrtc.RTPCodecPar
 		}
 
 		if t.payloadTypeOpus != 0 {
-			slog.Info("WHIPSession.TrackMultiCodec: Binding AudioTrack Type", "streamID", t.streamID, "payloadType", t.currentPayloadType)
+			slog.Debug("WHIPSession.TrackMultiCodec: Binding AudioTrack Type", "streamID", t.streamID, "payloadType", t.currentPayloadType)
 
 			t.kind = webrtc.RTPCodecTypeAudio
 			return webrtc.RTPCodecParameters{
@@ -118,7 +118,7 @@ func (t *TrackMultiCodec) Bind(ctx webrtc.TrackLocalContext) (webrtc.RTPCodecPar
 		}
 	}
 
-	slog.Info("WHEPSession.TrackMultiCodec: Binding VideoTrack Type", "streamID", t.streamID, "payloadType", t.currentPayloadType)
+	slog.Debug("WHEPSession.TrackMultiCodec: Binding VideoTrack Type", "streamID", t.streamID, "payloadType", t.currentPayloadType)
 	t.kind = webrtc.RTPCodecTypeVideo
 	return webrtc.RTPCodecParameters{
 		RTPCodecCapability: webrtc.RTPCodecCapability{
@@ -151,7 +151,7 @@ func (t *TrackMultiCodec) WriteRTP(packet *rtp.Packet, codec TrackCodeType) (boo
 	packet.SSRC = uint32(t.ssrc)
 
 	if codec != t.codec {
-		slog.Info("WHEPSession.TrackMultiCodec.WriteRTP: Setting Codec", "streamID", t.streamID, "rid", t.RID(), "from", t.codec, "to", codec)
+		slog.Debug("WHEPSession.TrackMultiCodec.WriteRTP: Setting Codec", "streamID", t.streamID, "rid", t.RID(), "from", t.codec, "to", codec)
 		t.codec = codec
 	}
 

@@ -45,7 +45,7 @@ func ProfileHandler(responseWriter http.ResponseWriter, request *http.Request) {
 
 	// Update Profile
 	if request.Method == "POST" {
-		slog.Info("Updating Profile")
+		slog.Debug("Updating Profile")
 
 		body, _ := io.ReadAll(request.Body)
 		var payload updateProfilePayload

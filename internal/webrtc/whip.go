@@ -12,7 +12,7 @@ import (
 
 // Initialize WHIP session for incoming stream
 func WHIP(offer string, profile authorization.PublicProfile) (sdp string, sessionID string, err error) {
-	slog.Info("WHIP.Offer.Requested", "streamKey", profile.StreamKey, "motd", profile.MOTD)
+	slog.Debug("WHIP.Offer.Requested", "streamKey", profile.StreamKey, "motd", profile.MOTD)
 
 	if err := utils.ValidateOffer(offer); err != nil {
 		return "", "", errors.New("invalid offer: " + err.Error())
