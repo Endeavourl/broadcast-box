@@ -194,6 +194,7 @@ export interface localeInterface {
     button_reaction_title: string,
     button_change_display_name_title: string,
     button_send_title: string,
+    button_close_title: string,
     status_connecting: string,
     status_connected: string,
     status_error: string,

@@ -188,6 +188,7 @@ const locale_en: localeInterface = {
     button_reaction_title: "Send reaction",
     button_change_display_name_title: "Change display name",
     button_send_title: "Send message",
+    button_close_title: "Close chat",
     status_connecting: "connecting",
     status_connected: "connected",
     status_error: "error",

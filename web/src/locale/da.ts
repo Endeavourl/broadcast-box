@@ -188,6 +188,7 @@ const locale_da: localeInterface = {
     button_reaction_title: "Send reaktion",
     button_change_display_name_title: "Skift visningsnavn",
     button_send_title: "Send besked",
+    button_close_title: "Luk chat",
     status_connecting: "forbinder",
     status_connected: "forbundet",
     status_error: "fejl",

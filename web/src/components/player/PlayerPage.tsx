@@ -211,6 +211,7 @@ const PlayerPage = () => {
                       displayName={chatDisplayName}
                       onReaction={reactionSenders[streamKey]}
                       onChangeDisplayNameRequested={() => setIsDisplayNameModalOpen(true)}
+                      onClose={() => setIsChatOpen(false)}
                     />
                   </div>
 

@@ -13,6 +13,7 @@ import {
 	PencilSquareIcon,
 	PaperAirplaneIcon,
 } from "@heroicons/react/24/outline";
+import { XMarkIcon } from "@heroicons/react/20/solid";
 import {
 	ChatAdapter,
 	ChatStatus,
@@ -33,6 +34,7 @@ interface ChatPanelProps {
 	displayName?: string;
 	onReaction?: () => void;
 	onChangeDisplayNameRequested?: () => void;
+	onClose?: () => void;
 }
 
 const getNameColor = (displayName: string) => {
@@ -181,7 +183,7 @@ const getLocalizedStatus = (status: ChatStatus, locale: { status_connecting: str
 };
 
 const ChatPanel = (props: ChatPanelProps) => {
-	const { streamKey, variant, isOpen, adapter, displayName, onReaction, onChangeDisplayNameRequested } = props;
+	const { streamKey, variant, isOpen, adapter, displayName, onReaction, onChangeDisplayNameRequested, onClose } = props;
 	const { locale } = useContext(LocaleContext);
 	const { messages, status, error, sendMessage } = useChatSession(
 		streamKey,
@@ -281,6 +283,16 @@ const ChatPanel = (props: ChatPanelProps) => {
 						className={`inline-flex h-2.5 w-2.5 rounded-full ${statusColorClass(status)}`}
 					/>
 					<span className="capitalize">{getLocalizedStatus(status, locale.chat)}</span>
+					{!!onClose && (
+						<button
+							type="button"
+							onClick={onClose}
+							className="ml-1 p-1 rounded-full bg-red-400 hover:bg-red-500"
+							title={locale.chat.button_close_title}
+						>
+							<XMarkIcon className="h-4 w-4 text-black" />
+						</button>
+					)}
 				</div>
 			</div>
 
