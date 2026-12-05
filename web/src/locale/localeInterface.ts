@@ -43,6 +43,7 @@ export interface localeInterface {
     button_watch_stream: string,
 
     rid: string,
+    resolution: string,
     layer: string,
     packets_received: string,
     packets_dropped: string,

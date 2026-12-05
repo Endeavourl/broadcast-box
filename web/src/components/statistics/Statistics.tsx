@@ -73,6 +73,9 @@ const Statistics = () => {
                     {status.videoTracks.map((stream, index) => (
                       <div key={index} className="rounded-md p-3 min-h-25 border border-indigo-100" >
                         <div><strong>{locale.statistics.rid}:</strong> {stream.rid}</div>
+                        {!!stream.width && !!stream.height && (
+                          <div><strong>{locale.statistics.resolution}:</strong> {stream.width}x{stream.height}</div>
+                        )}
                         <div><strong>{locale.statistics.video_bitrate}:</strong> {bytesToMbps(stream.bitrate)} Mbps</div>
                         <div><strong>{locale.statistics.video_bitrate_total_out}:</strong> {bytesToMbps(status.sessions.reduce((prev, curr) => prev + curr.videoBitrate, 0))} Mbps</div>
                         <div><strong>{locale.statistics.packets_received}:</strong> {stream.packetsReceived}</div>

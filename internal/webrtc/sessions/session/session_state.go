@@ -35,6 +35,8 @@ type AudioTrackState struct {
 
 type VideoTrackState struct {
 	Rid             string    `json:"rid"`
+	Width           uint32    `json:"width,omitempty"`
+	Height          uint32    `json:"height,omitempty"`
 	Bitrate         uint64    `json:"bitrate"`
 	PacketsReceived uint64    `json:"packetsReceived"`
 	PacketsDropped  uint64    `json:"packetsDropped"`

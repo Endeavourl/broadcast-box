@@ -34,6 +34,8 @@ type (
 		LastReceived    atomic.Value
 		LastKeyFrame    atomic.Value
 		MediaSSRC       atomic.Uint32
+		Width           atomic.Uint32
+		Height          atomic.Uint32
 		Track           *codecs.TrackMultiCodec
 	}
 	AudioTrack struct {

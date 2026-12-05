@@ -38,6 +38,8 @@ export interface StatusResult {
 
 interface VideoTrack {
 	rid: string;
+	width?: number;
+	height?: number;
 	bitrate: number;
 	packetsReceived: number;
 	packetsDropped: number;

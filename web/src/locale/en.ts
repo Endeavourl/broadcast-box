@@ -43,6 +43,7 @@ const locale_en: localeInterface = {
     button_watch_stream: "Watch stream",
 
     rid: "RID",
+    resolution: "Resolution",
     layer: "Layers",
     packets_received: "Packets received",
     packets_dropped: "Packets dropped",

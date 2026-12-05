@@ -13,9 +13,11 @@ func (w *WHIPSession) GetAvailableLayersEvent() string {
 	w.TracksLock.RLock()
 
 	// Add available video layers
-	for track := range w.VideoTracks {
+	for _, track := range w.VideoTracks {
 		videoLayers = append(videoLayers, simulcastLayerResponse{
-			EncodingID: w.VideoTracks[track].Rid,
+			EncodingID: track.Rid,
+			Width:      track.Width.Load(),
+			Height:     track.Height.Load(),
 		})
 	}
 

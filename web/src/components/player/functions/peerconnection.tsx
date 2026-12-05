@@ -20,8 +20,11 @@ export interface CurrentLayersMessage {
 	videoSequenceNumber: number
 }
 
-interface LayerEncoding {
+export interface LayerEncoding {
 	encodingId: string
+	// Coded picture size, sent for video layers once the server has seen a keyframe
+	width?: number
+	height?: number
 }
 
 interface LayersMessageTrack {
@@ -49,7 +52,7 @@ export interface SetupPeerConnectionProps {
 	onStreamStatus: (status: StreamStatus) => void,
 	onLayerStatus: (layers: CurrentLayersMessage) => void,
 	onAudioLayerChange: (layers: string[]) => void,
-	onVideoLayerChange: (layers: string[]) => void,
+	onVideoLayerChange: (layers: LayerEncoding[]) => void,
 	onLayerEndpointChange?: (endpoint: string) => void,
 	onStateChange: (state: SetupPeerConnectionStateChange) => void,
 	onStreamRestart: () => void,
@@ -198,9 +201,9 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 
 		evtSource.addEventListener("layers", event => {
 			const parsed = JSON.parse(event.data) as LayersMessagePayload
-			const videoLayerIds = parsed['1']?.layers.map((layer) => layer.encodingId) ?? []
+			const videoLayers = parsed['1']?.layers ?? []
 			const audioLayerIds = parsed['2']?.layers.map((layer) => layer.encodingId) ?? []
-			onVideoLayerChange(videoLayerIds)
+			onVideoLayerChange(videoLayers)
 			onAudioLayerChange(audioLayerIds)
 		})
 

@@ -147,6 +147,11 @@ func (w *WHIPSession) videoWriter(remoteTrack *webrtc.TrackRemote, streamKey str
 			track.LastKeyFrame.Store(time.Now())
 		}
 
+		if width, height, ok := codecs.ProbeVideoResolution(codec, rtpPkt.Payload); ok {
+			track.Width.Store(width)
+			track.Height.Store(height)
+		}
+
 		now := time.Now()
 		if elapsed := now.Sub(bitrateWindowStart); elapsed >= time.Second {
 			track.Bitrate.Store(uint64(float64(bitrateWindowBytes) / elapsed.Seconds()))

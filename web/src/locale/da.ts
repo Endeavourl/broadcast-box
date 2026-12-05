@@ -43,6 +43,7 @@ const locale_da: localeInterface = {
     button_watch_stream: "Se stream",
 
     rid: "RID",
+    resolution: "Opløsning",
     layer: "Lag",
     packets_received: "Modtagne pakker",
     packets_dropped: "Tabte pakker",

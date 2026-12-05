@@ -124,6 +124,8 @@ func (m *SessionManager) GetSessionStates(includePrivateStreams bool) (result []
 					streamSession.VideoTracks,
 					session.VideoTrackState{
 						Rid:             videoTrack.Rid,
+						Width:           videoTrack.Width.Load(),
+						Height:          videoTrack.Height.Load(),
 						Bitrate:         videoTrack.Bitrate.Load(),
 						PacketsReceived: videoTrack.PacketsReceived.Load(),
 						PacketsDropped:  videoTrack.PacketsDropped.Load(),

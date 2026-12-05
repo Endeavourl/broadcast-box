@@ -1,11 +1,42 @@
 import { ChangeEvent, useState } from "react";
 import { ChartBarIcon } from "@heroicons/react/16/solid";
+import { LayerEncoding } from "../functions/peerconnection";
 
 interface QualityComponentProps {
-	layers: string[];
+	layers: LayerEncoding[];
 	layerEndpoint: string;
 	hasPacketLoss: boolean;
 	currentLayer: string;
+}
+
+// "1080p" style name from the short side, so portrait streams are labelled the same way
+const qualityName = (layer: LayerEncoding): string | undefined =>
+	layer.width && layer.height ? `${Math.min(layer.width, layer.height)}p` : undefined
+
+// Highest resolution first, layers with unknown resolution last
+const sortLayers = (layers: LayerEncoding[]): LayerEncoding[] =>
+	[...layers].sort((a, b) =>
+		((b.width ?? 0) * (b.height ?? 0)) - ((a.width ?? 0) * (a.height ?? 0))
+		|| a.encodingId.localeCompare(b.encodingId))
+
+const layerLabels = (layers: LayerEncoding[]): Map<string, string> => {
+	const nameCounts = new Map<string, number>()
+	for (const layer of layers) {
+		const name = qualityName(layer)
+		if (name) {
+			nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1)
+		}
+	}
+
+	return new Map(layers.map(layer => {
+		const name = qualityName(layer)
+		if (!name) {
+			return [layer.encodingId, layer.encodingId]
+		}
+
+		// Disambiguate layers that share a resolution
+		return [layer.encodingId, (nameCounts.get(name) ?? 0) > 1 ? `${name} (${layer.encodingId})` : name]
+	}))
 }
 
 const VideoLayerSelectorComponent = (props: QualityComponentProps) => {
@@ -23,14 +54,16 @@ const VideoLayerSelectorComponent = (props: QualityComponentProps) => {
 		setIsOpen(false)
 	}
 
-	const currentLayer = props.currentLayer
-	const layerList = [
-		currentLayer,
-		...props.layers.filter(layer => layer !== currentLayer)
-	].map(layer => <option key={`layerEncodingId_${layer}`} value={layer}>{layer}</option>)
+	const layers = sortLayers(props.layers)
+	const labels = layerLabels(layers)
+	const isCurrentLayerKnown = layers.some(layer => layer.encodingId === props.currentLayer)
+	const currentLayer = isCurrentLayerKnown ? props.currentLayer : ''
 
-	if (currentLayer === '' || layerList[0].props.value === '') {
-		layerList[0] = <option key="disabled">Auto</option>
+	const layerList = layers.map(layer =>
+		<option key={`layerEncodingId_${layer.encodingId}`} value={layer.encodingId}>{labels.get(layer.encodingId)}</option>)
+
+	if (!isCurrentLayerKnown) {
+		layerList.unshift(<option key="disabled" value="" disabled>Auto</option>)
 	}
 
 	return (
