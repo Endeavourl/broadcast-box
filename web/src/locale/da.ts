@@ -88,7 +88,11 @@ const locale_da: localeInterface = {
     message_loading_video: "Indlæser video",
     message_error: "Fejl",
 
-    stream_status_offline: "Offline"
+    stream_status_offline: "Offline",
+
+    button_show_chat_title: "Vis chat",
+    button_hide_chat_title: "Skjul chat",
+    button_close_stream_title: "Luk stream",
   },
 
   stream_status: {

@@ -87,7 +87,11 @@ const locale_en: localeInterface = {
     message_loading_video: "Loading video",
     message_error: "Error",
 
-    stream_status_offline: "Offline"
+    stream_status_offline: "Offline",
+
+    button_show_chat_title: "Show chat",
+    button_hide_chat_title: "Hide chat",
+    button_close_stream_title: "Close stream",
   },
 
   stream_status: {

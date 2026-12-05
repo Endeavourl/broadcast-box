@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent } from 'react';
 import PlayPauseComponent from "./components/PlayPauseComponent";
 import VideoLayerSelectorComponent from "./components/VideoLayerSelectorComponent";
@@ -11,6 +11,7 @@ import { ArrowsPointingOutIcon, Square2StackIcon, HeartIcon, XMarkIcon } from '@
 import { ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline';
 import VolumeComponent from './components/VolumeComponent';
 import { StatusMessageComponent } from './components/StatusMessageComponent';
+import { LocaleContext } from '../../providers/LocaleProvider';
 
 interface PlayerProps {
 	streamKey: string;
@@ -43,6 +44,7 @@ const Player = (props: PlayerProps) => {
 		onStreamStatusChange,
 		onCloseStream,
 	} = props
+	const { locale } = useContext(LocaleContext);
 	const streamKey = decodeURIComponent(props.streamKey).replace(/ /g, '_')
 
 	const [currentStreamStatus, setCurrentStreamStatus] = useState<StreamStatus>({
@@ -395,6 +397,8 @@ const Player = (props: PlayerProps) => {
 								e.stopPropagation();
 								onToggleChat();
 							}}
+							title={isChatOpen ? locale.player.button_hide_chat_title : locale.player.button_show_chat_title}
+							aria-label={isChatOpen ? locale.player.button_hide_chat_title : locale.player.button_show_chat_title}
 							className={`p-2 rounded-full border ${isChatOpen ? 'bg-blue-600 border-blue-500 text-white' : 'bg-black/60 border-gray-700 text-gray-200 hover:bg-gray-800'}`}
 						>
 							<ChatBubbleLeftRightIcon className="h-5 w-5" />
@@ -408,6 +412,8 @@ const Player = (props: PlayerProps) => {
 									e.stopPropagation();
 									onCloseStream();
 								}}
+								title={locale.player.button_close_stream_title}
+								aria-label={locale.player.button_close_stream_title}
 								className="p-2 rounded-full bg-red-400 hover:bg-red-500">
 								<XMarkIcon className="h-6 w-6 text-black" />
 							</button>

@@ -87,6 +87,10 @@ export interface localeInterface {
     message_error: string,
 
     stream_status_offline: string,
+
+    button_show_chat_title: string,
+    button_hide_chat_title: string,
+    button_close_stream_title: string,
   },
   stream_status: {
     message_current_viewers: string
