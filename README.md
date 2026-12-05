@@ -470,7 +470,7 @@ The backend exposes the following endpoints to support WebRTC streaming and serv
 | `/api/whip/profile`                  | `GET`/`POST` endpoint for reading or updating the reserved profile (MOTD/privacy) associated with the supplied bearer token.           |
 | `/api/whep`                          | Initiates a WHEP session for playback via WebRTC. Requires an `Authorization: Bearer <streamKey>` header.                              |
 | `/api/whep/{sessionID}`              | `PATCH` handles WHEP trickle ICE for an existing playback session.                                                                     |
-| `/api/sse/{sessionID}`               | Server-sent events for stream status and available layers.                                                                             |
+| `/api/sse/{sessionID}`               | Server-sent events for stream status, available layers and the current layer.                                                          |
 | `/api/layer/{sessionID}`             | Switches audio/video layers for a WHEP session.                                                                                        |
 | `/api/status`                        | Returns the status of all active public WHIP streams. Pass `?key=<streamKey>` to fetch one active stream by key.                       |
 | `/api/log`                           | Returns the current log file when `LOGGING_API_ENABLED=TRUE`. If `LOGGING_API_KEY` is set, this endpoint also requires a bearer token. |

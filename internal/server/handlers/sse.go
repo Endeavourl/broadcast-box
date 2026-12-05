@@ -14,6 +14,10 @@ import (
 	"github.com/glimesh/broadcast-box/internal/webrtc/sessions/manager"
 )
 
+// How often status and layer events are re-sent. Matches the 1 second window
+// the per-layer bitrate is measured over.
+const sseUpdateInterval = time.Second
+
 func sseHandler(responseWriter http.ResponseWriter, request *http.Request) {
 	flusher, ok := responseWriter.(http.Flusher)
 	if !ok {
@@ -80,7 +84,11 @@ func sseHandler(responseWriter http.ResponseWriter, request *http.Request) {
 			return
 		}
 
-		ticker := time.NewTicker(5 * time.Second)
+		if !writeEvent(whepSession.GetCurrentLayersEvent()) {
+			return
+		}
+
+		ticker := time.NewTicker(sseUpdateInterval)
 		defer ticker.Stop()
 
 		for {
@@ -101,6 +109,10 @@ func sseHandler(responseWriter http.ResponseWriter, request *http.Request) {
 				if host != nil && !writeEvent(host.GetAvailableLayersEvent()) {
 					return
 				}
+
+				if !writeEvent(whepSession.GetCurrentLayersEvent()) {
+					return
+				}
 			}
 		}
 	}
@@ -110,7 +122,7 @@ func sseHandler(responseWriter http.ResponseWriter, request *http.Request) {
 			return
 		}
 
-		ticker := time.NewTicker(5 * time.Second)
+		ticker := time.NewTicker(sseUpdateInterval)
 		defer ticker.Stop()
 
 		for {
