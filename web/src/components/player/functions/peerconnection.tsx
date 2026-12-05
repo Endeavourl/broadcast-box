@@ -1,3 +1,4 @@
+import { toBearerAuthorization } from "../../../utilities/base64";
 import { parseLinkHeader } from "@web3-storage/parse-link-header";
 import { StreamStatus } from "../../../providers/StatusProvider";
 import { RefObject } from "react";
@@ -154,7 +155,7 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		const whepResponse = await fetch(`/api/whep`, {
 			method: 'POST',
 			headers: {
-				Authorization: `Bearer ${streamKey}`,
+				Authorization: toBearerAuthorization(streamKey),
 				'Content-Type': 'application/sdp'
 			},
 			body: offer.sdp,

@@ -8,7 +8,7 @@ import { ErrorMessageEnum, getMediaErrorMessage } from './errorMessage';
 import ProfileSettings from './ProfileSettings';
 import Player from '../player/Player';
 import { LocaleContext } from '../../providers/LocaleProvider';
-import toBase64Utf8 from '../../utilities/base64';
+import { toBearerAuthorization } from '../../utilities/base64';
 
 const mediaOptions = {
 	audio: true,
@@ -189,7 +189,7 @@ function BrowserBroadcaster() {
 						method: 'POST',
 						body: offer.sdp,
 						headers: {
-							Authorization: `Bearer ${toBase64Utf8(streamKey)}`,
+							Authorization: toBearerAuthorization(streamKey),
 							'Content-Type': 'application/sdp'
 						}
 					}).then(r => {

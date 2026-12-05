@@ -53,6 +53,10 @@ Go to `Settings -> Stream` and set the following values.
 - Server: <https://b.siobud.com/api/whip>
 - StreamKey: (Any Stream Key you like)
 
+A Stream Key may contain letters, numbers, dashes and underscores, and spaces become underscores. It is used exactly
+as written. To use other characters (for example `Møl`), base64-encode the UTF-8 key and prefix it with `b64:`,
+such as `b64:TcO4bA==`.
+
 Your settings page should look like this:
 
 ![OBS Stream settings example](./.github/img/streamSettings.png)
