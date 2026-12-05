@@ -1,6 +1,6 @@
-import { ChangeEvent, useState } from "react";
 import { ChartBarIcon } from "@heroicons/react/16/solid";
 import { LayerEncoding } from "../functions/peerconnection";
+import LayerMenuComponent, { LayerMenuOption } from "./LayerMenuComponent";
 
 interface QualityComponentProps {
 	layers: LayerEncoding[];
@@ -28,17 +28,15 @@ const formatBitrate = (bytesPerSecond: number): string => {
 
 const VideoLayerSelectorComponent = (props: QualityComponentProps) => {
 	const videoMediaId = "1"
-	const [isOpen, setIsOpen] = useState<boolean>(false);
 
-	const onLayerChange = (event: ChangeEvent<HTMLSelectElement>) => {
+	const onLayerSelect = (encodingId: string) => {
 		fetch(props.layerEndpoint, {
 			method: 'POST',
-			body: JSON.stringify({ mediaId: videoMediaId, encodingId: event.target.value }),
+			body: JSON.stringify({ mediaId: videoMediaId, encodingId }),
 			headers: {
 				'Content-Type': 'application/json'
 			}
-		}).catch((err) => console.error("VideoLayerSelectorComponent.onLayerChange", err))
-		setIsOpen(false)
+		}).catch((err) => console.error("VideoLayerSelectorComponent.onLayerSelect", err))
 	}
 
 	const getLayerLabel = (layer: LayerEncoding, index: number): string => {
@@ -51,46 +49,23 @@ const VideoLayerSelectorComponent = (props: QualityComponentProps) => {
 	}
 
 	const currentLayer = props.layers.some((layer) => layer.encodingId === props.currentLayer) ? props.currentLayer : ''
-	const layerList = [
-		<option key="layerEncodingId_auto" value="">Auto</option>,
-		...props.layers.map((layer, index) =>
-			<option key={`layerEncodingId_${layer.encodingId}`} value={layer.encodingId}>{getLayerLabel(layer, index)}</option>)
+	const options: LayerMenuOption[] = [
+		{ value: '', label: 'Auto' },
+		...props.layers.map((layer, index) => ({ value: layer.encodingId, label: getLayerLabel(layer, index) })),
 	]
 
 	return (
-		<div className="h-full flex">
-			<ChartBarIcon
-				className={props.hasPacketLoss ? "text-orange-600" : "" + (props.layers.length === 0 ? "opacity-25" : "")}
-				onClick={() => setIsOpen((prev) => props.layers.length <= 1 ? false : !prev)} />
-
-			{isOpen && (
-				<select
-					onChange={onLayerChange}
-					value={currentLayer}
-					className="
-						absolute
-						right-0
-						bottom-8
-						min-w-50
-						appearance-none
-						border
-						py-2
-						px-3
-						leading-tight
-						focus:outline-hidden
-						focus:shadow-outline
-						bg-gray-700
-						border-gray-700
-						text-white
-						rounded-sm
-						shadow-md
-						placeholder-gray-200">
-					{
-						layerList
-					}
-				</select>
-			)}
-		</div>
+		<LayerMenuComponent
+			ariaLabel="Video quality"
+			options={options}
+			selectedValue={currentLayer}
+			isDisabled={props.layers.length <= 1}
+			onSelect={onLayerSelect}
+			icon={(toggleMenu) => (
+				<ChartBarIcon
+					className={props.hasPacketLoss ? "text-orange-600" : "" + (props.layers.length === 0 ? "opacity-25" : "")}
+					onClick={toggleMenu} />
+			)} />
 	)
 }
 
