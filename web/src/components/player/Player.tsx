@@ -5,7 +5,7 @@ import VideoLayerSelectorComponent from "./components/VideoLayerSelectorComponen
 import AudioLayerSelectorComponent from "./components/AudioLayerSelectorComponent";
 import CurrentViewersComponent from "./components/CurrentViewersComponent";
 import { StreamStatus } from '../../providers/StatusProvider';
-import { CurrentLayersMessage, PeerConnectionDataChannels, PeerConnectionSetup, SetupPeerConnectionProps } from './functions/peerconnection';
+import { CurrentLayersMessage, LayerEncoding, PeerConnectionDataChannels, PeerConnectionSetup, SetupPeerConnectionProps } from './functions/peerconnection';
 import { ChatAdapter } from '../../hooks/useChatSession';
 import { ArrowsPointingOutIcon, Square2StackIcon, HeartIcon, XMarkIcon } from '@heroicons/react/20/solid';
 import { ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline';
@@ -54,7 +54,7 @@ const Player = (props: PlayerProps) => {
 
 	const [currentLayersStatus, setCurrentLayersStatus] = useState<CurrentLayersMessage | undefined>()
 	const [audioLayers, setAudioLayers] = useState<string[]>([]);
-	const [videoLayers, setVideoLayers] = useState<string[]>([]);
+	const [videoLayers, setVideoLayers] = useState<LayerEncoding[]>([]);
 	const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null)
 	const [layerEndpoint, setLayerEndpoint] = useState<string>('')
 	const [streamState, setStreamState] = useState<"Loading" | "Playing" | "Offline" | "Error">("Loading");
@@ -362,12 +362,12 @@ const Player = (props: PlayerProps) => {
 									<CurrentViewersComponent currentViewersCount={currentStreamStatus?.viewers ?? 0} />
 								</span>
 								<span className="player-drag-cancel flex h-full items-center cursor-pointer">
-									<VideoLayerSelectorComponent layers={videoLayers} layerEndpoint={layerEndpoint} hasPacketLoss={false} currentLayer={currentLayersStatus?.videoLayerCurrent ?? ""} />
+									<VideoLayerSelectorComponent layers={videoLayers} currentHeight={videoElement?.videoHeight} layerEndpoint={layerEndpoint} hasPacketLoss={false} currentLayer={currentLayersStatus?.videoLayerCurrent ?? ""} />
 								</span>
 
 								{audioLayers.length > 1 && (
 									<span className="player-drag-cancel flex h-full items-center cursor-pointer">
-										<AudioLayerSelectorComponent layers={audioLayers} layerEndpoint={layerEndpoint} hasPacketLoss={false} currentLayer={currentLayersStatus?.videoLayerCurrent ?? ""} />
+										<AudioLayerSelectorComponent layers={audioLayers} layerEndpoint={layerEndpoint} hasPacketLoss={false} currentLayer={currentLayersStatus?.audioLayerCurrent ?? ""} />
 									</span>
 								)}
 

@@ -1,8 +1,10 @@
 package whip
 
 import (
+	"cmp"
 	"encoding/json"
 	"log/slog"
+	"slices"
 )
 
 // Returns all available Video and Audio layers of the provided stream key
@@ -13,20 +15,27 @@ func (w *WHIPSession) GetAvailableLayersEvent() string {
 	w.TracksLock.RLock()
 
 	// Add available video layers
-	for track := range w.VideoTracks {
+	for _, track := range w.VideoTracks {
 		videoLayers = append(videoLayers, simulcastLayerResponse{
-			EncodingID: w.VideoTracks[track].Rid,
+			EncodingID: track.Rid,
+			Bitrate:    track.Bitrate.Load(),
+			priority:   track.Priority,
 		})
 	}
 
 	// Add available audio layers
-	for track := range w.AudioTracks {
+	for _, track := range w.AudioTracks {
 		audioLayers = append(audioLayers, simulcastLayerResponse{
-			EncodingID: w.AudioTracks[track].Rid,
+			EncodingID: track.Rid,
 		})
 	}
 
 	w.TracksLock.RUnlock()
+
+	// Tracks are kept in maps, so list the layers in simulcast order (best quality first)
+	slices.SortFunc(videoLayers, func(a, b simulcastLayerResponse) int {
+		return cmp.Or(cmp.Compare(a.priority, b.priority), cmp.Compare(a.EncodingID, b.EncodingID))
+	})
 
 	resp := map[string]map[string][]simulcastLayerResponse{
 		"1": {
