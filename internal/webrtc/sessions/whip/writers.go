@@ -37,7 +37,7 @@ func (w *WHIPSession) audioWriter(remoteTrack *webrtc.TrackRemote, streamKey str
 		rtpRead, _, err := remoteTrack.Read(rtpBuf)
 		if err != nil {
 			if errors.Is(err, io.EOF) {
-				slog.Info("WHIPSession.AudioWriter.RtpPkt.EndOfStream")
+				slog.Debug("WHIPSession.AudioWriter.RtpPkt.EndOfStream")
 				return
 			} else {
 				slog.Error("WHIPSession.AudioWriter.RtpPkt.Err", "err", err)
@@ -118,7 +118,7 @@ func (w *WHIPSession) videoWriter(remoteTrack *webrtc.TrackRemote, streamKey str
 		rtpRead, _, err := remoteTrack.Read(pktBuf)
 		if err != nil {
 			if errors.Is(err, io.EOF) {
-				slog.Info("WHIPSession.VideoWriter.RtpPkt.EndOfStream")
+				slog.Debug("WHIPSession.VideoWriter.RtpPkt.EndOfStream")
 				w.notifyClosed()
 				return
 			} else {
@@ -236,10 +236,10 @@ func (w *WHIPSession) getPrioritizedStreamingLayer(layer string, sdpDescription 
 		for _, attribute := range description.Attributes {
 			if attribute.Key == "simulcast" && strings.HasPrefix(attribute.Value, "send ") {
 				layers := strings.TrimPrefix(attribute.Value, "send")
-				slog.Info("WHIPSession.VideoWriter.TrackPriority", "layers", layers)
+				slog.Debug("WHIPSession.VideoWriter.TrackPriority", "layers", layers)
 				for simulcastLayer := range strings.SplitSeq(strings.TrimSpace(layers), ";") {
 					if simulcastLayer != "" && strings.EqualFold(simulcastLayer, layer) {
-						slog.Info("WHIPSession.VideoWriter.TrackPriority", "layer", layer)
+						slog.Debug("WHIPSession.VideoWriter.TrackPriority", "layer", layer)
 						return priority
 					} else {
 						priority++

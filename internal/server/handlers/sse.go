@@ -94,7 +94,7 @@ func sseHandler(responseWriter http.ResponseWriter, request *http.Request) {
 		for {
 			select {
 			case <-ctx.Done():
-				slog.Info("API.SSE: Client disconnected")
+				slog.Debug("API.SSE: Client disconnected")
 				return
 			case <-ticker.C:
 				if whepSession.IsSessionClosed.Load() {
@@ -128,7 +128,7 @@ func sseHandler(responseWriter http.ResponseWriter, request *http.Request) {
 		for {
 			select {
 			case <-ctx.Done():
-				slog.Info("API.SSE: Client disconnected")
+				slog.Debug("API.SSE: Client disconnected")
 				return
 			case <-ticker.C:
 				if !writeEvent(streamSession.GetSessionStatsEvent()) {

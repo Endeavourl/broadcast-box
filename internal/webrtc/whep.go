@@ -74,7 +74,7 @@ func WHEP(offer string, streamKey string) (string, string, error) {
 	}
 
 	<-gatherComplete
-	slog.Info("WHEPSession.GatheringCompletePromise: Completed Gathering", "streamKey", streamKey)
+	slog.Debug("WHEPSession.GatheringCompletePromise: Completed Gathering", "streamKey", streamKey)
 
 	return utils.DebugOutputAnswer(utils.AppendCandidateToAnswer(peerConnection.LocalDescription().SDP)),
 		whepSessionID,

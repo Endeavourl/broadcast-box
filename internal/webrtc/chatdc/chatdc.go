@@ -88,7 +88,7 @@ func (h *Handler) Bind(streamKey string, peerID string, dataChannel *webrtc.Data
 	}
 
 	dataChannel.OnOpen(func() {
-		slog.Info("ChatDC.Bind: open", "streamKey", streamKey, "peerID", peerID)
+		slog.Debug("ChatDC.Bind: open", "streamKey", streamKey, "peerID", peerID)
 
 		ch, unsubscribe, history, err := h.manager.SubscribeStream(streamKey, 0)
 		if err != nil {
@@ -158,7 +158,7 @@ func (h *Handler) Bind(streamKey string, peerID string, dataChannel *webrtc.Data
 	})
 
 	dataChannel.OnClose(func() {
-		slog.Info("ChatDC.Bind: closed", "streamKey", streamKey, "peerID", peerID)
+		slog.Debug("ChatDC.Bind: closed", "streamKey", streamKey, "peerID", peerID)
 		runCloseSubscription()
 	})
 

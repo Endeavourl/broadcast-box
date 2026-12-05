@@ -20,7 +20,7 @@ func (w *WHIPSession) notifyClosed() {
 }
 
 func (w *WHIPSession) AddPeerConnection(peerConnection *webrtc.PeerConnection, streamKey string) {
-	slog.Info("WHIPSession.AddPeerConnection")
+	slog.Debug("WHIPSession.AddPeerConnection")
 
 	w.PeerConnectionLock.Lock()
 	existingPeerConnection := w.PeerConnection
@@ -28,7 +28,7 @@ func (w *WHIPSession) AddPeerConnection(peerConnection *webrtc.PeerConnection, s
 	w.PeerConnectionLock.Unlock()
 
 	if existingPeerConnection != nil && existingPeerConnection != peerConnection {
-		slog.Info("WHIPSession.AddPeerConnection: Replacing existing peerconnection")
+		slog.Debug("WHIPSession.AddPeerConnection: Replacing existing peerconnection")
 		if err := existingPeerConnection.GracefulClose(); err != nil {
 			slog.Error("WHIPSession.AddPeerConnection.Close.Error", "err", err)
 		}
@@ -38,7 +38,7 @@ func (w *WHIPSession) AddPeerConnection(peerConnection *webrtc.PeerConnection, s
 }
 
 func (w *WHIPSession) RemovePeerConnection() {
-	slog.Info("WHIPSession.RemovePeerConnection", "id", w.ID)
+	slog.Debug("WHIPSession.RemovePeerConnection", "id", w.ID)
 
 	w.PeerConnectionLock.Lock()
 	peerConnection := w.PeerConnection
@@ -53,7 +53,7 @@ func (w *WHIPSession) RemovePeerConnection() {
 		slog.Error("WHIPSession.RemovePeerConnection.Error", "err", err)
 	}
 
-	slog.Info("WHIPSession.RemovePeerConnection.Completed", "id", w.ID)
+	slog.Debug("WHIPSession.RemovePeerConnection.Completed", "id", w.ID)
 }
 
 func (w *WHIPSession) SendPLI() {

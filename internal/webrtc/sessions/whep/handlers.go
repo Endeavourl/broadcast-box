@@ -7,14 +7,14 @@ import (
 )
 
 func (w *WHEPSession) RegisterWHEPHandlers(peerConnection *webrtc.PeerConnection) {
-	slog.Info("WHEPSession.RegisterHandlers")
+	slog.Debug("WHEPSession.RegisterHandlers")
 
 	peerConnection.OnICEConnectionStateChange(onWHEPICEConnectionStateChangeHandler(w))
 }
 
 func onWHEPICEConnectionStateChangeHandler(w *WHEPSession) func(webrtc.ICEConnectionState) {
 	return func(state webrtc.ICEConnectionState) {
-		slog.Info("WHEPSession.OnICEConnectionStateChange", "state", state)
+		slog.Debug("WHEPSession.OnICEConnectionStateChange", "state", state)
 		switch state {
 		case
 			webrtc.ICEConnectionStateConnected:
@@ -24,7 +24,7 @@ func onWHEPICEConnectionStateChangeHandler(w *WHEPSession) func(webrtc.ICEConnec
 			webrtc.ICEConnectionStateClosed:
 			w.Close()
 		default:
-			slog.Info("WHEPSession.OnICEConnectionStateChange.Default", "state", state)
+			slog.Debug("WHEPSession.OnICEConnectionStateChange.Default", "state", state)
 		}
 	}
 }

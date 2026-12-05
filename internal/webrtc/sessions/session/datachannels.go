@@ -68,7 +68,7 @@ func (s *Session) bindDataChannel(peerID string, dataChannel *webrtc.DataChannel
 	}
 
 	dataChannel.OnOpen(func() {
-		slog.Info("DataDC.Bind: open", "streamKey", s.StreamKey, "peerID", peerID)
+		slog.Debug("DataDC.Bind: open", "streamKey", s.StreamKey, "peerID", peerID)
 		register()
 	})
 	dataChannel.OnMessage(func(msg webrtc.DataChannelMessage) {
@@ -89,7 +89,7 @@ func (s *Session) bindDataChannel(peerID string, dataChannel *webrtc.DataChannel
 		s.broadcastDataChannelFrom(register(), msg.Data, msg.IsString)
 	})
 	dataChannel.OnClose(func() {
-		slog.Info("DataDC.Bind: closed", "streamKey", s.StreamKey, "peerID", peerID)
+		slog.Debug("DataDC.Bind: closed", "streamKey", s.StreamKey, "peerID", peerID)
 		peer, _ := closePeer()
 		s.removeDataChannelPeer(peer)
 	})

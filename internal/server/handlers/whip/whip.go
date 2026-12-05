@@ -47,7 +47,7 @@ func WHIPHandler(responseWriter http.ResponseWriter, request *http.Request) {
 			return
 		}
 
-		slog.Info("API.WHIP.Delete: Removing session", "sessionID", sessionID)
+		slog.Debug("API.WHIP.Delete: Removing session", "sessionID", sessionID)
 		if err := deleteHandler(responseWriter, sessionID); err != nil {
 			slog.Error("API.WHIP.Delete Error", "err", err)
 			helpers.LogHTTPError(responseWriter, err.Error(), http.StatusBadRequest)
@@ -69,7 +69,7 @@ func WHIPHandler(responseWriter http.ResponseWriter, request *http.Request) {
 	switch os.Getenv(environment.StreamProfilePolicy) {
 	// Only approved profiles are allowed to stream
 	case authorization.StreamPolicyReservedOnly:
-		slog.Info("Stream Policy Selected", "policy", authorization.StreamPolicyReservedOnly)
+		slog.Debug("Stream Policy Selected", "policy", authorization.StreamPolicyReservedOnly)
 		profile, err := authorization.GetPublicProfile(token)
 		if err != nil {
 			slog.Info("Unauthorized login attempt", "token", token)
@@ -79,7 +79,7 @@ func WHIPHandler(responseWriter http.ResponseWriter, request *http.Request) {
 		userProfile = *profile
 
 	default:
-		slog.Info("Stream Policy Selected", "policy", authorization.StreamPolicyWithReserved)
+		slog.Debug("Stream Policy Selected", "policy", authorization.StreamPolicyWithReserved)
 
 		// If using a streamKey check if it has been reserved
 		if authorization.IsProfileReserved(token) {
@@ -135,7 +135,7 @@ func WHIPHandler(responseWriter http.ResponseWriter, request *http.Request) {
 			return
 		}
 
-		slog.Info("API.WHIP.Patch: Patching session", "sessionID", sessionID)
+		slog.Debug("API.WHIP.Patch: Patching session", "sessionID", sessionID)
 		if err := patchHandler(responseWriter, request, sessionID, string(offer)); err != nil {
 			slog.Error("API.WHIP.Patch Error:", "err", err)
 			helpers.LogHTTPError(responseWriter, err.Error(), http.StatusBadRequest)
@@ -159,7 +159,7 @@ func WHIPHandler(responseWriter http.ResponseWriter, request *http.Request) {
 	if _, err = fmt.Fprint(responseWriter, whipAnswer); err != nil {
 		slog.Error("API.WHIP Error", "err", err)
 	} else {
-		slog.Info("API.WHIP Completed")
+		slog.Debug("API.WHIP Completed")
 	}
 
 }

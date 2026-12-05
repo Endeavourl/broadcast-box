@@ -29,21 +29,21 @@ func layerChangeHandler(responseWriter http.ResponseWriter, request *http.Reques
 	whepSessionID := values[len(values)-1]
 	whepSession, ok := manager.SessionsManager.GetWHEPSessionByID(whepSessionID)
 
-	slog.Info("Found WHEP session", "sessionID", whepSession.SessionID)
-
 	if !ok {
 		helpers.LogHTTPError(responseWriter, "Could not find WHEP session", http.StatusBadRequest)
 		return
 	}
 
+	slog.Debug("Found WHEP session", "sessionID", whepSession.SessionID)
+
 	if requestContent.MediaID == "1" {
-		slog.Info("Setting Video Layer", "encodingID", requestContent.EncodingID)
+		slog.Debug("Setting Video Layer", "encodingID", requestContent.EncodingID)
 		whepSession.SetVideoLayer(requestContent.EncodingID)
 		return
 	}
 
 	if requestContent.MediaID == "2" {
-		slog.Info("Setting Audio Layer", "encodingID", requestContent.EncodingID)
+		slog.Debug("Setting Audio Layer", "encodingID", requestContent.EncodingID)
 		whepSession.SetAudioLayer(requestContent.EncodingID)
 		return
 	}

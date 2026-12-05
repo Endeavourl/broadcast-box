@@ -12,7 +12,7 @@ func CreateWHEPPeerConnection() (*webrtc.PeerConnection, error) {
 }
 
 func CreateWHIPPeerConnection(offer string) (*webrtc.PeerConnection, error) {
-	slog.Info("CreateWHIPPeerConnection.CreateWHIPPeerConnection")
+	slog.Debug("CreateWHIPPeerConnection.CreateWHIPPeerConnection")
 
 	peerConnection, err := manager.APIWHIP.NewPeerConnection(getPeerConnectionConfig())
 	if err != nil {
@@ -42,7 +42,7 @@ func CreateWHIPPeerConnection(offer string) (*webrtc.PeerConnection, error) {
 
 	// Await gathering trickle
 	<-gatheringCompleteResult
-	slog.Info("PeerConnection.CreateWHIPPeerConnection.GatheringCompleteResult")
+	slog.Debug("PeerConnection.CreateWHIPPeerConnection.GatheringCompleteResult")
 
 	return peerConnection, nil
 }
