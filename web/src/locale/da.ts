@@ -23,6 +23,10 @@ const locale_da: localeInterface = {
     no_streams_message: "Ingen streams tilgængelige i øjeblikket",
   },
 
+  broadcast: {
+    page_title: "Streames",
+  },
+
   statistics: {
     title: "Statistik",
     no_statistics_available: "Ingen statistik tilgængelig i øjeblikket",

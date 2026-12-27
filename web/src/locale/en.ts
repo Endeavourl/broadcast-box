@@ -23,6 +23,10 @@ const locale_en: localeInterface = {
     no_streams_message: "No streams currently available",
   },
 
+  broadcast: {
+    page_title: "Broadcasting",
+  },
+
   statistics: {
     title: "Statistics",
     no_statistics_available: "No statistics currently available",

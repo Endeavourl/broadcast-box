@@ -3,11 +3,13 @@ import { StatusContext, StatusResult, WhepSession } from "../../providers/Status
 import { useNavigate } from "react-router";
 import Button from "../shared/Button";
 import { LocaleContext } from "../../providers/LocaleProvider";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 
 const Statistics = () => {
   const { activeStreamsStatus: streamStatus, refreshStatus, subscribe, unsubscribe } = useContext(StatusContext);
   const navigate = useNavigate();
   const { locale } = useContext(LocaleContext)
+  useDocumentTitle(locale.statistics.title)
   const [nowMs, setNowMs] = useState<number>(() => Date.now())
 
   const sortByStreamKey = (a: StatusResult, b: StatusResult) => a.streamKey.localeCompare(b.streamKey)

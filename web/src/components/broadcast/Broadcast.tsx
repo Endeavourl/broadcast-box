@@ -9,6 +9,7 @@ import ProfileSettings from './ProfileSettings';
 import Player from '../player/Player';
 import { LocaleContext } from '../../providers/LocaleProvider';
 import { toBearerAuthorization } from '../../utilities/base64';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 const mediaOptions = {
 	audio: true,
@@ -25,6 +26,7 @@ function BrowserBroadcaster() {
 	const { locale } = useContext(LocaleContext)
 	const navigate = useNavigate();
 	const streamKey = decodeURIComponent(location.pathname.split('/').pop() ?? "")
+	useDocumentTitle(streamKey !== "" ? `${streamKey} - ${locale.broadcast.page_title}` : locale.broadcast.page_title)
 	const [mediaAccessError, setMediaAccessError] = useState<ErrorMessageEnum | null>(null)
 	const [publishSuccess, setPublishSuccess] = useState(false)
 	const [useDisplayMedia, setUseDisplayMedia] = useState<MediaSource | "None">("None");

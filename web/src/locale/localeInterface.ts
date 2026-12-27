@@ -23,6 +23,10 @@ export interface localeInterface {
     no_streams_message: string
   },
 
+  broadcast: {
+    page_title: string,
+  },
+
   statistics: {
     title: string,
     no_statistics_available: string,

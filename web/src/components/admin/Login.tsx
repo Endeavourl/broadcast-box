@@ -3,6 +3,7 @@ import TextInputDialog from "../shared/TextInputDialog";
 import ErrorMessagePanel from "../shared/ErrorMessagePanel";
 import AdminFrontpage from "./Frontpage";
 import { LocaleContext } from "../../providers/LocaleProvider";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import {
   ADMIN_TOKEN_STORAGE_KEY,
   clearAdminToken,
@@ -17,6 +18,7 @@ interface LoginResponse {
 
 const Admin = () => {
   const { locale } = useContext(LocaleContext)
+  useDocumentTitle(locale.admin_page.title)
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
 

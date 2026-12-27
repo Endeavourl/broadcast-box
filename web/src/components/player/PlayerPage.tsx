@@ -11,6 +11,7 @@ import ChatPanel from "./components/ChatPanel";
 import { ChatAdapter } from "../../hooks/useChatSession";
 import { StreamMOTD } from "./components/StreamMOTD";
 import { StreamStatus } from "../../providers/StatusProvider";
+import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
@@ -116,6 +117,23 @@ const PlayerPage = () => {
     localStorage.setItem("chatDisplayName", trimmedValue);
     setIsDisplayNameModalOpen(false);
   }, []);
+
+  const documentTitleSubtitle = (() => {
+    const firstStreamKey = streamKeys[0];
+    if (firstStreamKey === undefined) {
+      return undefined;
+    }
+
+    let displayKey = firstStreamKey;
+    try {
+      displayKey = decodeURIComponent(firstStreamKey).replace(/ /g, "_");
+    } catch {
+      displayKey = firstStreamKey;
+    }
+
+    return streamKeys.length > 1 ? `${displayKey} +${streamKeys.length - 1}` : displayKey;
+  })();
+  useDocumentTitle(documentTitleSubtitle);
 
   const isSingleStream = streamKeys.length === 1;
   const playerGridColumns = isSingleStream ? 1 : 2;

@@ -1,20 +1,19 @@
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router'
 import AvailableStreams from "./AvailableStreams";
-import { HeaderContext } from '../../providers/HeaderProvider';
 import { LocaleContext } from '../../providers/LocaleProvider';
 import Button from '../shared/Button';
 import Toggle from '../shared/Toggle';
 import Input from '../shared/Input';
+import { useDocumentTitle } from '../../hooks/useDocumentTitle';
 
 const Frontpage = () => {
 	const { locale } = useContext(LocaleContext)
-	const { setTitle } = useContext(HeaderContext)
+	useDocumentTitle()
 	const [isDisabledSubmit, setIsDisabledSubmit] = useState(true)
 	const [streamType, setStreamType] = useState<'Watch' | 'Share'>('Watch');
 	const [streamKey, setStreamKey] = useState("")
 	const navigate = useNavigate()
-	setTitle("")
 
 	const onSubmit = () => {
 		if (!streamKey || streamKey === '') {
